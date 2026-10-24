@@ -65,13 +65,17 @@ function Header() {
           <button
             ref={buttonRef}
             onClick={() => setMenuOpen((open) => !open)}
-            className="grid h-11 w-11 place-items-center rounded-lg border border-gray-300 bg-white lg:hidden"
+            className="-my-2 -mr-1 grid h-11 w-11 place-items-center lg:hidden"
             aria-label={menuOpen ? "Stäng meny" : "Öppna meny"}
             aria-expanded={menuOpen}
             type="button"
           >
+            {/* Träffytan är 44px, den synliga rutan 36px så att den står i proportion till namnet */}
             {/* Tre streck som blir ett kryss när menyn är öppen */}
-            <span aria-hidden="true" className="flex flex-col gap-1">
+            <span
+              aria-hidden="true"
+              className="flex h-9 w-9 flex-col items-center justify-center gap-1 rounded-md border border-gray-300 bg-white"
+            >
               <span
                 className={`block h-0.5 w-[18px] rounded bg-gray-800 transition-transform duration-200 ${menuOpen ? "translate-y-[6px] rotate-45" : ""}`}
               />
