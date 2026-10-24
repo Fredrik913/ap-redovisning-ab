@@ -65,12 +65,23 @@ function Header() {
           <button
             ref={buttonRef}
             onClick={() => setMenuOpen((open) => !open)}
-            className="flex lg:hidden w-11 h-11 -my-2 -mr-2.5 items-center justify-center text-2xl"
-            aria-label="Öppna meny"
+            className="grid lg:hidden place-items-center w-11 h-11 rounded-lg border border-gray-300 bg-white"
+            aria-label={menuOpen ? "Stäng meny" : "Öppna meny"}
             aria-expanded={menuOpen}
             type="button"
           >
-            ☰
+            {/* Tre streck som blir ett kryss när menyn är öppen */}
+            <span aria-hidden="true" className="flex flex-col gap-1">
+              <span
+                className={`block w-[18px] h-0.5 bg-gray-800 rounded transition-transform duration-200 ${menuOpen ? "translate-y-[6px] rotate-45" : ""}`}
+              />
+              <span
+                className={`block w-[18px] h-0.5 bg-gray-800 rounded transition-opacity duration-200 ${menuOpen ? "opacity-0" : ""}`}
+              />
+              <span
+                className={`block w-[18px] h-0.5 bg-gray-800 rounded transition-transform duration-200 ${menuOpen ? "-translate-y-[6px] -rotate-45" : ""}`}
+              />
+            </span>
           </button>
         </div>
 
