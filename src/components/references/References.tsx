@@ -4,20 +4,20 @@ function References() {
   return (
     <section
       id="references"
-      className="flex items-center w-full pt-6 pb-12 scroll-mt-[50px] md:min-h-[500px]"
+      className="flex w-full scroll-mt-[50px] items-center pt-6 pb-12 md:min-h-[500px]"
     >
-      <div className="w-full max-w-5xl mx-auto px-6">
-        <h2 className="text-3xl font-bold text-gray-800 mb-10 text-center">Referenser</h2>
+      <div className="mx-auto w-full max-w-5xl px-6">
+        <h2 className="mb-10 text-center text-3xl font-bold text-gray-800">Referenser</h2>
 
         <div className="grid gap-4 md:grid-cols-2">
           {references.map((ref) => (
             <div
               key={ref.company}
-              className="p-6 bg-white border border-gray-200 rounded-xl shadow-xs flex gap-4 items-start"
+              className="flex items-start gap-4 rounded-xl border border-gray-200 bg-white p-6 shadow-xs"
             >
               <div
                 aria-hidden="true"
-                className="shrink-0 w-12 h-12 rounded-full bg-brand-100 text-brand-700 font-semibold flex items-center justify-center"
+                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-100 font-semibold text-brand-700"
               >
                 {ref.initials}
               </div>
@@ -32,7 +32,7 @@ function References() {
                 >
                   <svg
                     aria-hidden="true"
-                    className="w-4 h-4 text-gray-900"
+                    className="h-4 w-4 text-gray-900"
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="2"

@@ -31,21 +31,21 @@ function Header() {
   };
 
   return (
-    <header id="top" className="sticky top-0 z-50 bg-gray-50 border-b border-gray-300">
-      <nav className="relative bg-gray-50 border-b border-gray-300 sticky top-0 z-50">
-        <div className="px-6 md:px-10 py-4 flex items-center justify-between">
-          <div className="text-[length:clamp(0.9375rem,4.6vw,1.25rem)] leading-7 text-gray-800 whitespace-nowrap">
+    <header id="top" className="sticky top-0 z-50 border-b border-gray-300 bg-gray-50">
+      <nav className="relative sticky top-0 z-50 border-b border-gray-300 bg-gray-50">
+        <div className="flex items-center justify-between px-6 py-4 md:px-10">
+          <div className="text-[length:clamp(0.9375rem,4.6vw,1.25rem)] leading-7 whitespace-nowrap text-gray-800">
             <a href="#" onClick={goHome}>
               AP Ekonomi & Redovisning AB
             </a>
           </div>
 
           {/* Desktop-meny */}
-          <div className="hidden lg:flex gap-8 text-lg whitespace-nowrap">
+          <div className="hidden gap-8 text-lg whitespace-nowrap lg:flex">
             <a
               href="#"
               onClick={goHome}
-              className="hover:underline decoration-2 underline-offset-8 text-black"
+              className="text-black decoration-2 underline-offset-8 hover:underline"
             >
               Hem
             </a>
@@ -54,7 +54,7 @@ function Header() {
                 key={link.href}
                 href={link.href}
                 onClick={(e) => goToSection(e, link.href)}
-                className="hover:underline decoration-2 underline-offset-8 text-black"
+                className="text-black decoration-2 underline-offset-8 hover:underline"
               >
                 {link.label}
               </a>
@@ -65,7 +65,7 @@ function Header() {
           <button
             ref={buttonRef}
             onClick={() => setMenuOpen((open) => !open)}
-            className="grid lg:hidden place-items-center w-11 h-11 rounded-lg border border-gray-300 bg-white"
+            className="grid h-11 w-11 place-items-center rounded-lg border border-gray-300 bg-white lg:hidden"
             aria-label={menuOpen ? "Stäng meny" : "Öppna meny"}
             aria-expanded={menuOpen}
             type="button"
@@ -73,13 +73,13 @@ function Header() {
             {/* Tre streck som blir ett kryss när menyn är öppen */}
             <span aria-hidden="true" className="flex flex-col gap-1">
               <span
-                className={`block w-[18px] h-0.5 bg-gray-800 rounded transition-transform duration-200 ${menuOpen ? "translate-y-[6px] rotate-45" : ""}`}
+                className={`block h-0.5 w-[18px] rounded bg-gray-800 transition-transform duration-200 ${menuOpen ? "translate-y-[6px] rotate-45" : ""}`}
               />
               <span
-                className={`block w-[18px] h-0.5 bg-gray-800 rounded transition-opacity duration-200 ${menuOpen ? "opacity-0" : ""}`}
+                className={`block h-0.5 w-[18px] rounded bg-gray-800 transition-opacity duration-200 ${menuOpen ? "opacity-0" : ""}`}
               />
               <span
-                className={`block w-[18px] h-0.5 bg-gray-800 rounded transition-transform duration-200 ${menuOpen ? "-translate-y-[6px] -rotate-45" : ""}`}
+                className={`block h-0.5 w-[18px] rounded bg-gray-800 transition-transform duration-200 ${menuOpen ? "-translate-y-[6px] -rotate-45" : ""}`}
               />
             </span>
           </button>
@@ -89,11 +89,11 @@ function Header() {
         <div
           ref={menuRef}
           inert={!menuOpen}
-          className={`lg:hidden absolute inset-x-0 top-full grid transition-[grid-template-rows,opacity] duration-200 ease-out ${menuOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
+          className={`absolute inset-x-0 top-full grid transition-[grid-template-rows,opacity] duration-200 ease-out lg:hidden ${menuOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
         >
           <div className="overflow-hidden">
-            <div className="border-t border-gray-200 border-b border-b-gray-300 px-6 py-2 bg-white text-right shadow-md">
-              <a href="#" onClick={goHome} className="block py-2.5 hover:underline text-black">
+            <div className="border-t border-b border-gray-200 border-b-gray-300 bg-white px-6 py-2 text-right shadow-md">
+              <a href="#" onClick={goHome} className="block py-2.5 text-black hover:underline">
                 Hem
               </a>
               {menuLinks.map((link) => (
@@ -101,7 +101,7 @@ function Header() {
                   key={link.href}
                   href={link.href}
                   onClick={(e) => goToSection(e, link.href)}
-                  className="block py-2.5 hover:underline text-black"
+                  className="block py-2.5 text-black hover:underline"
                 >
                   {link.label}
                 </a>

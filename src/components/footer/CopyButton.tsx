@@ -16,12 +16,12 @@ function CopyButton({ text, label }: { text: string; label: string }) {
       onClick={handleCopy}
       aria-label={copied ? "Kopierat" : label}
       title={copied ? "Kopierat" : label}
-      className="inline-flex items-center justify-center w-8 h-8 -my-1 rounded-md text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
+      className="-my-1 inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-400 transition-colors hover:bg-white/10 hover:text-white"
     >
       {copied ? (
         <svg
           aria-hidden="true"
-          className="w-4 h-4 text-brand-400"
+          className="h-4 w-4 text-brand-400"
           fill="none"
           stroke="currentColor"
           strokeWidth="2"
@@ -32,7 +32,7 @@ function CopyButton({ text, label }: { text: string; label: string }) {
       ) : (
         <svg
           aria-hidden="true"
-          className="w-4 h-4"
+          className="h-4 w-4"
           fill="none"
           stroke="currentColor"
           strokeWidth="2"

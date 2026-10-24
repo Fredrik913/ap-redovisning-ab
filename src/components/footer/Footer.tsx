@@ -10,27 +10,27 @@ function Footer() {
   return (
     <footer
       id="contact"
-      className="bg-gray-900 text-fluid-base text-slate-300 px-6 pt-16 pb-8 scroll-mt-[60px]"
+      className="scroll-mt-[60px] bg-gray-900 px-6 pt-16 pb-8 text-fluid-base text-slate-300"
     >
-      <div className="max-w-5xl mx-auto">
+      <div className="mx-auto max-w-5xl">
         <h2 className="text-[length:clamp(1rem,6.2vw_-_0.2rem,1.5rem)] font-semibold text-white">
           {contact.company}
         </h2>
 
         <div className="mt-10 grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
           <div className="md:col-span-2 lg:col-span-1">
-            <h3 className="text-base font-semibold uppercase tracking-wide text-white">
+            <h3 className="text-base font-semibold tracking-wide text-white uppercase">
               {contact.columns.contact}
             </h3>
             <ul className="mt-4 space-y-3">
               <li>
                 <a
                   href={`tel:${contact.phone.tel}`}
-                  className="inline-flex items-center gap-2 text-white hover:text-brand-400 transition-colors"
+                  className="inline-flex items-center gap-2 text-white transition-colors hover:text-brand-400"
                 >
                   <svg
                     aria-hidden="true"
-                    className="w-4 h-4 shrink-0 text-slate-300"
+                    className="h-4 w-4 shrink-0 text-slate-300"
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="2"
@@ -48,11 +48,11 @@ function Footer() {
               <li>
                 <a
                   href={`mailto:${contact.email}`}
-                  className="inline-flex items-center gap-2 text-white hover:text-brand-400 transition-colors"
+                  className="inline-flex items-center gap-2 text-white transition-colors hover:text-brand-400"
                 >
                   <svg
                     aria-hidden="true"
-                    className="w-4 h-4 shrink-0 text-slate-300"
+                    className="h-4 w-4 shrink-0 text-slate-300"
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="2"
@@ -71,7 +71,7 @@ function Footer() {
           </div>
 
           <div>
-            <h3 className="text-base font-semibold uppercase tracking-wide text-white">
+            <h3 className="text-base font-semibold tracking-wide text-white uppercase">
               {contact.columns.address}
             </h3>
             <dl className="mt-4 space-y-3">
@@ -83,7 +83,7 @@ function Footer() {
           </div>
 
           <div>
-            <h3 className="text-base font-semibold uppercase tracking-wide text-white">
+            <h3 className="text-base font-semibold tracking-wide text-white uppercase">
               {contact.columns.company}
             </h3>
             <dl className="mt-4 space-y-3">
@@ -105,7 +105,7 @@ function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 pt-6 border-t border-white/10 text-fluid-sm text-slate-400">
+        <div className="mt-12 border-t border-white/10 pt-6 text-fluid-sm text-slate-400">
           © {year} {contact.company}. {contact.rightsReserved}
         </div>
       </div>

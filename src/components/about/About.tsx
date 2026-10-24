@@ -4,11 +4,11 @@ import TextBlock from "./TextBlock";
 
 function About() {
   return (
-    <section id="aboutUs" className="w-full pt-16 pb-20 scroll-mt-[60px]">
-      <div className="max-w-5xl mx-auto px-6">
-        <h2 className="text-3xl font-bold text-gray-800 text-center mb-10">{about.heading}</h2>
+    <section id="aboutUs" className="w-full scroll-mt-[60px] pt-16 pb-20">
+      <div className="mx-auto max-w-5xl px-6">
+        <h2 className="mb-10 text-center text-3xl font-bold text-gray-800">{about.heading}</h2>
 
-        <div className="grid md:grid-cols-2 gap-12 items-start">
+        <div className="grid items-start gap-12 md:grid-cols-2">
           {/* Bilden */}
           <div className="flex justify-center">
             <picture>
@@ -20,7 +20,7 @@ function About() {
                 height={800}
                 loading="lazy"
                 decoding="async"
-                className="w-64 h-64 object-cover rounded-full shadow-lg border border-brand-600/30"
+                className="h-64 w-64 rounded-full border border-brand-600/30 object-cover shadow-lg"
               />
             </picture>
           </div>
