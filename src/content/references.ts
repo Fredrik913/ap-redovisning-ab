@@ -1,33 +1,35 @@
 export type Reference = {
   company: string;
-  initials: string;
   contact: string;
-  phone: { tel: string; label: string };
+  // Vad byrån hjälper kunden med, t.ex. "Löpande bokföring, löner och bokslut"
+  services: string;
 };
+
+// TODO: byt platshållarna mot vad byrån faktiskt gör för varje kund
+const servicesPlaceholder = "[Platshållare: vad jag hjälper företaget med]";
+
+// Visas under referenskorten
+export const referencesNote = "Telefonnummer till referenserna lämnas ut på förfrågan.";
 
 export const references: Reference[] = [
   {
     company: "Rosenblad Bygg AB",
-    initials: "RB",
     contact: "Robin Rosenblad",
-    phone: { tel: "0709208874", label: "0709-20 88 74" },
+    services: servicesPlaceholder,
   },
   {
     company: "JH Tjänst",
-    initials: "JH",
     contact: "Jon Huhle",
-    phone: { tel: "0793043086", label: "0793-04 30 86" },
+    services: servicesPlaceholder,
   },
   {
     company: "Lindenergi AB",
-    initials: "LE",
     contact: "Björn Lindskog",
-    phone: { tel: "0793379692", label: "0793-37 96 92" },
+    services: servicesPlaceholder,
   },
   {
     company: "Van der Graaf Scandinavia Aktiebolag",
-    initials: "VG",
     contact: "Dan Larsson",
-    phone: { tel: "0706734973", label: "0706-73 49 73" },
+    services: servicesPlaceholder,
   },
 ];

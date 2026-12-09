@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+/* DaisyUI används bara för mobilmenyn (drawer). Bara ljust tema, och sidans egna färger på html/body behålls */
+@plugin "daisyui" {
+  themes: light --default;
+  exclude: rootcolor;
+}
+
 /* Sidans accentfärg. Byt blue mot en annan färg här för att ändra hela sidan */
 @theme inline {
   --color-brand-50: var(--color-blue-50);
@@ -11,6 +17,46 @@
   --color-brand-800: var(--color-blue-800);
   --color-brand-900: var(--color-blue-900);
   --color-brand-950: var(--color-blue-950);
+}
+
+/* Typsnitt: Lora till rubriker (h1, h2), Source Sans 3 till all övrig text */
+@theme {
+  --font-sans: "Source Sans 3 Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Lora Variable", Georgia, ui-serif, serif;
+}
+
+/* Brödtextens storlek: 17px på mobil som växer till 18px på desktop.
+   Source Sans 3 har låga gemener och ser mindre ut än andra typsnitt i samma storlek */
+@theme {
+  --text-base: clamp(1.0625rem, 0.9rem + 0.5vw, 1.125rem);
+}
+
+/* Radavstånd för hela sajten: 1.7 för brödtext, 1.25 för rubriker.
+   Tailwind ger annars varje textstorlek ett eget radavstånd */
+@theme {
+  --default-line-height: 1.7;
+  --text-xs--line-height: 1.7;
+  --text-sm--line-height: 1.7;
+  --text-base--line-height: 1.7;
+  --text-lg--line-height: 1.7;
+  --text-xl--line-height: 1.7;
+  --text-2xl--line-height: 1.25;
+  --text-3xl--line-height: 1.25;
+  --text-4xl--line-height: 1.25;
+  --text-5xl--line-height: 1.25;
+  --text-fluid-base--line-height: 1.7;
+  --text-fluid-sm--line-height: 1.7;
+}
+
+/* Rubriker får alltid 1.25, även när de har en liten textstorlek (t.ex. kortrubriker i text-lg).
+   Ligger utanför @layer så att det vinner över text-*-klassernas radavstånd */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  line-height: 1.25;
 }
 
 /* Textstorlekar som krymper på smala skärmar. Max 16px resp. 14px */
@@ -32,16 +78,39 @@
   button:not(:disabled) {
     cursor: pointer;
   }
+
+  h1,
+  h2 {
+    font-family: var(--font-serif);
+  }
+
+  /* Fullbreddsband (100vw) får inte ge horisontell scroll när det finns en rullningslist */
+  body {
+    overflow-x: clip;
+  }
+
+  /* Tailwinds grundstil sätter 1.5 på html. Brödtext utan text-*-klass ska också få 1.7 */
+  html {
+    line-height: 1.7;
+  }
+
+  /* Text utan text-*-klass får samma storlek som text-base */
+  body {
+    font-size: var(--text-base);
+  }
 }
 
-html {
-  scroll-behavior: smooth;
+/* Headerns höjd (py-4 + leading-7 + 1px kant). Används så att sektioner inte hamnar bakom headern */
+:root {
+  --header-height: 61px;
+
+  /* Ett enda avstånd för alla sektioner (Section.tsx), så att rytmen blir jämn:
+     linjen ovanför → rubrik, rubrik (+ ingress) → innehåll, och innehåll → linjen nedanför */
+  --section-space: 4rem;
 }
 
-section:nth-child(even) {
-  background-color: #fafafa;
-}
-
-.highlight {
-  font-weight: bold;
+@media (width >= 48rem) {
+  :root {
+    --section-space: 6rem;
+  }
 }

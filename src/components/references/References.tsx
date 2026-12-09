@@ -1,57 +1,30 @@
-import { references } from "../../content/references";
+import { references, referencesNote } from "../../content/references";
+import Section from "../section/Section";
 
 function References() {
   return (
-    <section
+    // Sista sektionen före footern får 50 % extra luft nedtill
+    <Section
+      background="gray"
       id="references"
-      className="flex w-full scroll-mt-[50px] items-center pt-6 pb-12 md:min-h-[500px]"
+      heading="Referenser"
+      className="pb-[calc(var(--section-space)*1.5)]"
     >
-      <div className="mx-auto w-full max-w-5xl px-6">
-        <h2 className="mb-10 text-center text-3xl font-bold text-gray-800">Referenser</h2>
-
-        <div className="grid gap-4 md:grid-cols-2">
-          {references.map((ref) => (
-            <div
-              key={ref.company}
-              className="flex items-start gap-4 rounded-xl border border-gray-200 bg-white p-6 shadow-xs"
-            >
-              <div
-                aria-hidden="true"
-                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-100 font-semibold text-brand-700"
-              >
-                {ref.initials}
-              </div>
-
-              <div>
-                <h3 className="text-lg font-semibold text-gray-800">{ref.company}</h3>
-                <p className="text-gray-600">{ref.contact}</p>
-                <a
-                  href={`tel:${ref.phone.tel}`}
-                  aria-label={`Ring ${ref.contact} på ${ref.phone.label}`}
-                  className="mt-2 inline-flex items-center gap-1.5 font-medium text-gray-900 hover:underline"
-                >
-                  <svg
-                    aria-hidden="true"
-                    className="h-4 w-4 text-gray-900"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z"
-                    />
-                  </svg>
-                  {ref.phone.label}
-                </a>
-              </div>
-            </div>
-          ))}
-        </div>
+      <div className="grid gap-4 md:grid-cols-2">
+        {references.map((ref) => (
+          <div
+            key={ref.company}
+            className="rounded-xl border border-gray-200 bg-white p-6 shadow-xs"
+          >
+            <h3 className="text-lg font-semibold text-gray-800">{ref.company}</h3>
+            <p className="text-gray-600">{ref.contact}</p>
+            <p className="mt-3 text-gray-600">{ref.services}</p>
+          </div>
+        ))}
       </div>
-    </section>
+
+      <p className="mt-8 text-center text-gray-600">{referencesNote}</p>
+    </Section>
   );
 }
 

@@ -57,7 +57,7 @@ export function scrollToSection(hash: string) {
   const section = document.querySelector<HTMLElement>(hash);
   if (!section) return;
 
-  // Räkna med scroll-mt-[...] så att rubriken inte hamnar bakom headern
+  // Räkna med scroll-mt (--header-height) så att rubriken inte hamnar bakom headern
   const marginTop = parseFloat(getComputedStyle(section).scrollMarginTop) || 0;
   animateScrollTo(section.getBoundingClientRect().top + window.scrollY - marginTop);
   history.pushState(null, "", hash);

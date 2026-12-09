@@ -1,5 +1,6 @@
 export type TextBlockContent = {
-  heading: string;
+  // Valfri underrubrik
+  heading?: string;
   paragraphs: string[];
 };
 
@@ -12,34 +13,34 @@ export type ExperienceContent = {
 export const about: {
   heading: string;
   image: { webp: string; jpg: string; alt: string };
+  owner: { name: string; role: string };
   intro: TextBlockContent;
-  experience: ExperienceContent;
   background: TextBlockContent;
 } = {
-  heading: "Vilka är vi",
+  heading: "Bakgrund",
   image: {
     webp: "/pictures/profile-portrait.webp",
     jpg: "/pictures/profile-portrait.jpg",
-    alt: "Ägare Annika Persson",
+    alt: "Annika Persson",
+  },
+  // Namnblocket bredvid porträttet
+  owner: {
+    name: "Annika Persson",
+    role: "Grundare, AP Ekonomi & Redovisning",
   },
   intro: {
-    heading: "Om oss",
+    heading: "Om byrån",
     paragraphs: [
-      "Vi är en nystartad redovisningsbyrå sedan april 2025. Vi erbjuder tjänster inom redovisning, bokslutsarbete samt digitalisering av er ekonomi.",
-      "Vi jobbar efter Rekos riktlinjer (Svensk standard för redovisnings- och lönetjänster) och är anslutna till SRF konsulter.",
+      "Jag startade min egen redovisningsbyrå i april 2025 för att hjälpa företag att bli mer digitala i sitt ekonomiarbete, med lösningar som anpassas efter varje kund.",
+      "Jag erbjuder tjänster inom redovisning, bokslut och digitalisering av ekonomin. Jag arbetar efter Rekos riktlinjer (Svensk standard för redovisnings- och lönetjänster) och är ansluten till SRF konsulter.",
     ],
   },
-  experience: {
-    label: "Erfarenhet",
-    title: "40+ års erfarenhet inom ekonomi och redovisning",
-    text: "Från skrivmaskin och manuell bokföring till dagens digitala, automatiserade system.",
-  },
   background: {
-    heading: "Bakgrund",
+    heading: "Om mig",
     paragraphs: [
-      "Det har hänt mycket på de 40 år som jag varit aktiv inom ekonomiområdet. Från att skriva fakturor på skrivmaskin till dagens digitaliserade system.",
-      "Jag började min karriär på 80-talet med manuell bokföring, gick vidare till ekonomiroller i industrin och har arbetat både som konsult, ekonomichef och på revisionsbyrå.",
-      "Med hjälp av digitala verktyg kan vi skapa en effektiv, trygg och transparent ekonomiprocess. Det är detta jag hjälper företag med idag.",
+      "Jag har arbetat med ekonomi och redovisning i över 40 år. Jag började på 80-talet, när fakturor och lönebesked skrevs på skrivmaskin och allt räknades för hand. Där lärde jag mig grunderna: fakturering, löner och kontoavstämningar.",
+      "På Boliden, senare Kemira Kemi, arbetade jag med leverantörsfakturor och arbetarlöner och var med när lönerna började läggas in i databaser. Som redovisningskonsult på ett bemanningsföretag hade jag sedan uppdrag hos många olika kunder och lärde mig de flesta ekonomiprogram och system som finns.",
+      "Därefter har jag arbetat i roller från ekonomiassistent till ekonomichef, och på revisionsbyrå med redovisning, bokslut och skattedeklarationer. Hela vägen har jag drivit på för att använda datorer och system, så att tiden läggs på det som behövs i stället för på att räkna för hand.",
     ],
   },
 };

@@ -1,8 +1,10 @@
 export const hero = {
-  heading: "Trygg redovisning med 40 års erfarenhet",
+  heading: "Redovisning med 40 års erfarenhet",
   subheading: "Redovisningsbyrå i Helsingborg för bokföring, löner, bokslut och deklarationer.",
-  callLabel: "Ring",
-  emailLabel: "Skicka mejl",
+  contactLabel: "Kontakta mig",
+  contactHref: "#contact",
+  // Rad under underrubriken. Använd inte "auktoriserad", det är en skyddad titel hos SRF
+  trust: "Ansluten till SRF konsulter och arbetar enligt Reko.",
   // Bilderna skapas av npm run images från images/originals
   image: {
     mobileWebp: "/pictures/hero-mobile.webp",
