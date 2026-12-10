@@ -1,0 +1,243 @@
+AP EKONOMI & REDOVISNING – TEKNISK DOKUMENTATION
+
+Webbplats för AP Ekonomi & Redovisning AB, publicerad på https://ekonomiochredovisning.se. Dokumentet beskriver hur sajten är uppbyggd, vilka delar den består av och vad man behöver känna till innan man ändrar något.
+
+
+1. ÖVERSIKT
+
+1.1 Teknik
+
+- Vite 8: utvecklingsserver och produktionsbygge.
+- React 19 med TypeScript: strikt typning, och oanvända variabler eller parametrar ger fel vid bygget.
+- vite-react-ssg: förrenderar varje sida till färdig HTML. React tar över i webbläsaren efteråt (hydrering).
+- react-router-dom 6: används av vite-react-ssg för att bygga flera sidor.
+- Tailwind CSS 4: all styling. Gemensamma designvärden ligger i src/index.css.
+- DaisyUI 5: används endast för mobilmenyns utdragbara panel.
+- Fontsource: typsnitten Lora och Source Sans 3 byggs in i sajten och serveras från egen domän.
+- sharp: skript som skapar optimerade bilder.
+- Prettier med Tailwind-plugin: formatering, radbredd 100, sorterar Tailwind-klasser.
+
+1.2 Kommandon
+
+- npm run dev – startar utvecklingsservern på http://localhost:5173.
+- npm run dev:host – som ovan, men nåbar från andra enheter i nätverket, till exempel mobilen.
+- npm run build – typkontroll och förrenderat produktionsbygge till mappen dist.
+- npm run preview – visar den byggda sajten från dist lokalt.
+- npm run format – formaterar projektet med Prettier.
+- npm run images – skapar webbilder i public/pictures från originalen i images/originals.
+
+1.3 Bygge och publicering
+
+npm run build skapar en helt statisk sajt i mappen dist. Startsidan hamnar i dist/index.html och integritetssidan i dist/integritetspolicy/index.html. CSS, JavaScript och typsnitt läggs i dist/assets med en hash i filnamnet, bilderna i dist/pictures, och robots.txt och sitemap.xml kopieras från public.
+
+Innehållet i dist laddas upp till webbhotellet (one.com). Ingen serverkod behövs. Varje sida byggs som en egen mapp med en index.html, så att adresser som /integritetspolicy fungerar utan .html på slutet. Det styrs av inställningen dirStyle: "nested" i vite.config.ts.
+
+1.4 Struktur i projektet
+
+- src/main.tsx – ingången. Laddar typsnitt och CSS och registrerar sidorna.
+- src/App.tsx – startsidan.
+- src/index.css – designvärden och grundstilar.
+- src/globals.d.ts – typdeklaration för byggåret (__BUILD_YEAR__).
+- src/pages – övriga sidor, i dag bara integritetspolicyn.
+- src/components – komponenterna, en mapp per del av sidan.
+- src/content – alla texter, länkar och bildsökvägar.
+- src/utils – hjälpfunktioner för scrollning och urklipp.
+- scripts – bildskriptet.
+- images/originals – originalbilderna. Versionshanteras men publiceras inte.
+- public – filer som kopieras oförändrade till dist.
+
+1.5 Principer
+
+- Innehåll är skilt från layout. Alla texter ligger i src/content, så textändringar görs där och inte i komponenterna.
+- Allt innehåll finns i HTML:en från början. Sidorna förrenderas, vilket är bra för sökmotorer och för första laddningen. Element som döljs, till exempel tjänstekorten på mobil, döljs med CSS och finns kvar i HTML:en.
+- Lite JavaScript. Det som körs i webbläsaren är menyn, den animerade scrollningen, visa/dölj i Tjänster, kopieringsknapparna och året i footern.
+- Inga cookies, ingen spårning och inga anrop till externa tjänster. Det står också i footern och i integritetspolicyn, så de texterna måste uppdateras om något sådant läggs till.
+
+1.6 Designsystem
+
+Alla gemensamma värden ligger i src/index.css och blir automatiskt Tailwind-klasser.
+
+Färger:
+- Sand, #f5efe6 (klassen bg-sand) – bakgrund i heron och i bandet i Bakgrund.
+- Mörk sand, #a88b62 (klassen text-sand-dark) – ikonerna i tjänstekorten. Mörk nog för minst 3:1 i kontrast mot vitt.
+- Footer, #3a3128 (klassen bg-footer) – footerns bakgrund.
+- Övriga färger kommer från Tailwinds standardpalett: grått för text, neutral-50 för sektionernas bakgrund och stone för texten i footern.
+
+Typografi:
+- Rubrikerna h1 och h2 sätts i Lora med vikten 600. All övrig text är Source Sans 3.
+- Brödtexten är 17 px på mobil och växer till 18 px på större skärmar. Source Sans 3 har låga gemener och behöver lite större storlek än andra typsnitt.
+- Radavståndet är 1,7 för brödtext och 1,25 för alla rubriker. Rubrikernas radavstånd sätts i en regel utanför Tailwinds lager, så att det gäller även när en rubrik har en liten textstorlek.
+- I footern används två storlekar som krymper på smala skärmar, högst 16 respektive 14 px.
+
+Avstånd och mått:
+- --header-height (61 px) är headerns faktiska höjd: padding, radhöjd och den nedre kanten. Sektionerna och footern använder värdet för att inte hamna bakom den fasta headern när man klickar i menyn. Ändras headerns padding, radhöjd eller kant måste värdet uppdateras.
+- --section-space (64 px på mobil, 96 px från 768 px) styr alla vertikala avstånd i sektionerna. Se Section i avsnitt 3.
+
+Övrigt i grundstilarna:
+- Kanter är ljusgrå (gray-200) som standard. Tailwind 4 använder annars textfärgen.
+- body har overflow-x: clip, så att band som är lika breda som skärmen inte ger horisontell scroll. clip används i stället för hidden, eftersom hidden hade stört den fasta headern.
+- DaisyUI laddas med bara ljust tema och utan att ändra sidans grundfärger.
+
+1.7 SEO och metadata
+
+index.html är mallen för alla sidor och innehåller sidtitel och beskrivning, en canonical-länk till startsidan, Open Graph-taggar för förhandsvisning när länken delas (med hero-bilden som bild), strukturerad data (JSON-LD av typen AccountingService med namn, adress, telefon, e-post och organisationsnummer) och förladdning av hero-bilden.
+
+robots.txt tillåter allt och pekar på sitemap.xml, som bara listar startsidan.
+
+1.8 Viktigt att känna till
+
+- Kontaktuppgifterna finns på två ställen: i src/content/contact.ts och i den strukturerade datan i index.html. Ändras telefon, adress eller organisationsnummer måste båda uppdateras.
+- Integritetstexterna gäller bara så länge sajten saknar statistik, formulär och tredjepartstjänster. Läggs något sådant till måste raden i footern och integritetspolicyn ses över. Ett byte av webbhotell ska också in i policyn.
+- Ordet "auktoriserad" får inte användas om byrån. Det är en skyddad titel hos SRF. Rätt formulering är "ansluten till SRF konsulter".
+- --header-height måste följa headerns verkliga höjd, annars landar menylänkarna fel.
+- Bilder byts i images/originals och genereras sedan med npm run images. Filerna i public/pictures ska inte redigeras för hand.
+- Integritetssidan ärver canonical-länken och Open Graph-taggarna från index.html. Det gör ingen skada eftersom sidan har noindex, men nya sidor som ska synas i sökresultaten behöver egna värden.
+- Datumet i sitemap.xml uppdateras för hand vid publicering.
+
+
+2. SIDOR
+
+Sidorna registreras i src/main.tsx som en lista med sökväg, komponent och källfil, som skickas till vite-react-ssg. Varje sida förrenderas till en egen HTML-fil. En ny sida läggs till med en ny post i listan och en komponent i src/pages. Typsnitten importeras i main.tsx före index.css.
+
+2.1 Startsidan, /
+
+Byggs i src/App.tsx. Menyn scrollar mellan sektionerna på samma sida. Uppifrån och ner:
+
+- Header (ankare #top) – fast header med meny.
+- Hero – bild, rubrik, underrubrik och knappen Kontakta mig.
+- Services (ankare #ourServices) – tjänstekorten.
+- About (ankare #aboutUs) – sektionen Bakgrund med porträtt och texterna Om byrån och Om mig.
+- References (ankare #references) – referenskorten.
+- Footer (ankare #contact) – kontaktuppgifter, företagsuppgifter och länk till integritetspolicyn.
+
+Menyvalet Kontakt och knappen Kontakta mig pekar på footern.
+
+2.2 Integritetspolicy, /integritetspolicy
+
+Byggs i src/pages/PrivacyPage.tsx och öppnas i ett nytt fönster från footern. Sidan har egen titel och noindex, så att den inte visas i sökresultat. Den har en enkel header med företagsnamnet, som länkar tillbaka till startsidan, därefter policytexten med en länk till IMY, och sist samma footer som startsidan. Innehållsytan är minst 75 procent av skärmhöjden på desktop.
+
+
+3. KOMPONENTER
+
+3.1 Header (components/header/Header.tsx)
+
+Fast header med företagsnamn och meny.
+
+- Menylänkarna definieras i komponenten. Hem läggs till först.
+- Från 1024 px visas länkarna i en rad. På mindre skärmar finns en hamburgerknapp som öppnar en panel från höger (DaisyUI drawer).
+- Panelens öppna eller stängda läge styrs av React-state, så att den kan stängas från koden. Den stängs med krysset, med klick på den mörka ytan, med Escape och när man klickar på en länk.
+- Vid klick på en länk stängs menyn först, synkront med flushSync, och sedan startar scrollningen. Annars hinner sidan börja scrolla medan panelen fortfarande låser scrollen.
+- Länkarna på desktop har en fast radhöjd för att headern ska vara exakt 61 px.
+
+3.2 BrandLink (components/header/BrandLink.tsx)
+
+Företagsnamnet längst upp till vänster, gemensamt för headern på båda sidorna. Namnet hämtas från contact.ts. Komponenten tar en länkadress (href) och en valfri klickhändelse (onClick). På startsidan pekar den på toppen och scrollar dit. På integritetssidan pekar den på startsidan.
+
+3.3 Hero (components/hero/Hero.tsx)
+
+Toppen av startsidan, med innehåll från content/hero.ts.
+
+- På mobil ligger bilden överst (300 px hög) och texten under. Från 768 px delas heron i två lika breda kolumner med bilden till vänster, och den är minst 32rem hög.
+- Bilden är ett picture-element med WebP och JPG som reserv. Under 641 px används en stående mobilbild, annars väljer webbläsaren bland tre desktopbredder. Bilden har hög laddningsprioritet och förladdas från index.html.
+- Textdelen har sandfärgad bakgrund. Rubriken balanserar sina radbrytningar. Underrubriken och raden om SRF och Reko undviker ensamma ord på sista raden. Texten är 17 px upp till 1024 px och 20 px därefter.
+- Knappen Kontakta mig scrollar till footern. Den har mörk ram och fylls vid hover.
+
+3.4 Section och SectionHeading (components/section/Section.tsx)
+
+Gemensam ram för alla sektioner på startsidan. Den ansvarar för bakgrund (alltid ljusgrå), padding, maxbredd, rubrik och vertikal rytm.
+
+Section tar ett id (ankaret för menyn), en valfri rubrik, en valfri ingress och valfria extra klasser. Utan rubrik placerar sektionen rubriken själv.
+
+Vertikal rytm: ett enda mått, --section-space, används för tre avstånd – från sektionens överkant till rubriken, från rubriken till innehållet och från innehållet till sektionens nederkant. När sektionen har en ingress räknas den in i avståndet mellan rubrik och innehåll, så att det avståndet blir lika långt i alla sektioner. Bryts ingressen på två rader blir avståndet en rad längre.
+
+SectionHeading är själva rubriken och exporteras separat, så att en sektion kan placera den på egen hand. Den har en liten negativ marginal upptill och nedtill (0,26 em). Den tar bort den tomma luften som typsnittet Lora har ovanför versalerna och under baslinjen. Utan den ser avståndet ovanför rubriken ungefär 10 px större ut än det egentligen är. Marginalen är relativ till textstorleken och fungerar därför även när rubriken är mindre på mobil.
+
+3.5 Services (components/services/Services.tsx)
+
+Tjänstekorten, i två kolumner från 768 px. Innehållet kommer från content/services.tsx.
+
+- På mobil visas bara tjänster som är markerade som utvalda. Resten döljs med CSS tills man trycker Visa alla. Eftersom korten bara döljs finns all text kvar i HTML:en. På desktop visas alltid alla.
+- När listan fälls ihop igen mäts knappens position före och efter, och sidan justeras direkt med skillnaden. Knappen står kvar på samma plats på skärmen i stället för att sidan hoppar.
+- På mobil står ikonen bredvid kortets rubrik och texten tar hela bredden under. Från 768 px har ikonen en egen kolumn till vänster.
+- Korttexten har radavståndet 1,55 i stället för 1,7, ett medvetet undantag för att korten ska bli kompaktare.
+- Knappen talar om för skärmläsare om listan är utfälld och vilken lista den styr.
+
+3.6 ServiceIcon (components/services/ServiceIcon.tsx)
+
+Linjeikoner från Heroicons, inbäddade som SVG utan extra beroende. Komponenten tar ikonens namn: book, banknotes, document, chat, calculator, chart, computer eller plus. Ikonerna är 28 px och mörkt sandfärgade. Namnen är typade, så en felstavad ikon i content/services.tsx ger fel vid bygget.
+
+3.7 About (components/about/About.tsx)
+
+Sektionen Bakgrund, med innehåll från content/about.ts.
+
+- Sektionen använder Section utan rubrik och placerar i stället SectionHeading inne i ett sandfärgat band.
+- Bandet går från kant till kant medan innehållet ligger kvar i en smal läskolumn. Det görs med en negativ sidomarginal som drar ut bakgrunden till skärmens kanter och lika mycket padding som håller innehållet på plats. Bandet har egen höjd: 56 px luft upptill och nedtill på mobil och 96 px på desktop.
+- I bandet ligger rubriken, ett runt porträtt på 128 px med namn och roll centrerade under, och sist texterna Om byrån och Om mig, vänsterställda. Porträttet laddas först när man scrollar dit.
+- Bandet förutsätter att body har overflow-x: clip, se Designsystem.
+
+3.8 TextBlock (components/about/TextBlock.tsx)
+
+En valfri underrubrik följd av ett eller flera stycken. Används för Om byrån och Om mig.
+
+3.9 References (components/references/References.tsx)
+
+Referenskorten, i två kolumner från 768 px. Innehållet kommer från content/references.ts. Varje kort visar företag, kontaktperson och vad byrån gör för kunden. Under korten står att telefonnummer till referenserna lämnas ut på förfrågan. Sektionen ligger sist före footern och har därför 50 procent mer luft nedtill än övriga sektioner.
+
+3.10 Footer (components/footer/Footer.tsx)
+
+Används på båda sidorna. Footern har ankaret #contact och är målet för menyvalet Kontakt och knappen Kontakta mig. Innehållet kommer från content/contact.ts.
+
+- Tre kolumner: Kontakt (telefon och e-post som länkar, understrukna vid hover), Adress och Företagsuppgifter (organisationsnummer och bankgiro med kopieringsknapp).
+- Längst ner står copyright med årtal, raden om att sajten inte använder cookies eller spårning, och länken till integritetspolicyn, som öppnas i nytt fönster.
+- Årtalet sätts först till året då sajten byggdes, så att den förrenderade HTML:en och React visar samma värde när sidan laddas. Direkt efter laddning byts det till innevarande år. Annars skulle en sajt som byggts i december visa fel år i januari.
+
+3.11 CopyButton (components/footer/CopyButton.tsx)
+
+Liten knapp som kopierar en text till urklipp. Den tar texten som ska kopieras och en etikett för skärmläsare och tooltip. Efter kopiering visas en bock i två sekunder, och skärmläsare får höra "Kopierat".
+
+
+4. INNEHÅLLSFILER (src/content)
+
+- hero.ts – heroens rubrik, underrubrik, raden om SRF och Reko, knapptext och bildsökvägar.
+- services.tsx – ingressen och tjänsterna: titel, ikon, text och om tjänsten visas på mobil utan att listan fälls ut. Filen är .tsx eftersom en text innehåller fetstil runt programnamnen.
+- about.ts – rubriken Bakgrund, porträttet, namn och roll samt texterna Om byrån och Om mig.
+- references.ts – referenskunderna och raden om telefonnummer.
+- contact.ts – företagsnamn, adress, organisationsnummer, bankgiro, telefon, e-post, footertexterna och integritetspolicyn. Policyn hämtar organisationsnummer och e-post från kontaktuppgifterna, så de uppdateras automatiskt.
+
+
+5. HJÄLPFUNKTIONER
+
+5.1 Scrollning (src/utils/scroll.ts)
+
+Animerad scrollning för menyn, företagsnamnet och knappen Kontakta mig.
+
+- scrollToSection tar ett ankare, till exempel #references, och scrollar dit. Den räknar med elementets scrollmarginal, som är headerns höjd, och lägger ankaret i adressfältet.
+- scrollToTop scrollar till toppen och tar bort ankaret ur adressfältet.
+- Båda använder en intern animation i stället för webbläsarens inbyggda mjuka scroll. Det ger kontroll över förloppet: tiden anpassas efter sträckan (mellan 0,6 och 1,2 sekunder), rörelsen startar och bromsar mjukt, och animationen avbryts om användaren själv börjar scrolla. Har användaren valt reducerad rörelse i sitt system hoppar sidan direkt.
+- Lägg inte till scroll-behavior: smooth i CSS. Det krockar med animationen.
+
+5.2 Urklipp (src/utils/clipboard.ts)
+
+copyToClipboard kopierar en text till urklipp. Den använder webbläsarens moderna urklippsfunktion när sidan körs säkert, alltså över https eller lokalt. Annars faller den tillbaka på en äldre metod med ett dolt textfält, till exempel när sajten testas från mobilen via npm run dev:host.
+
+5.3 Byggåret (vite.config.ts och src/globals.d.ts)
+
+__BUILD_YEAR__ är en konstant som Vite ersätter med årtalet då sajten byggdes. Footern använder den så att förrenderad HTML och React visar samma år vid laddning. Typen deklareras i globals.d.ts.
+
+5.4 Bildskriptet (scripts/optimize-images.mjs, npm run images)
+
+Skapar webbilder i public/pictures från originalen i images/originals med hjälp av sharp.
+
+- Från hero.jpg skapas desktopbilder i tre bredder (1280, 1920 och 2560 px) som WebP, och en JPG i 1920 px som reserv.
+- Från hero.jpg skapas också en stående mobilbild, 1260 × 2100 px, utskuren ur mitten, som WebP och JPG.
+- Från profile-portrait.jpg skapas ett kvadratiskt porträtt, 800 × 800 px, som WebP och JPG.
+
+För att byta en bild ersätter man originalet och kör skriptet. Sökvägarna i content behöver inte ändras.
+
+
+6. ÖPPNA PUNKTER
+
+- Referenskorten visar fortfarande platshållaren "[Platshållare: vad jag hjälper företaget med]" i content/references.ts. Den ska bytas mot riktiga uppgifter före publicering.
+- Porträttet genereras i 800 px men visas i 128 px. En mindre variant, cirka 256 px, skulle spara ungefär 80 kB. Kommentaren i bildskriptet anger fortfarande 256 px som visningsstorlek.
+- Datumet i sitemap.xml (2026-10-08) bör uppdateras vid nästa publicering.
+- Kommentaren på utvalda tjänster i content/services.tsx nämner knappen "Visa alla tjänster", men knappen heter "Visa alla".
