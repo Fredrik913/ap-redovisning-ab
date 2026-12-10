@@ -1,5 +1,6 @@
 import { Head } from "vite-react-ssg";
 import Footer from "../components/footer/Footer";
+import BrandLink from "../components/header/BrandLink";
 import { contact, privacyPolicy } from "../content/contact";
 
 // Egen sida för integritetspolicyn. Öppnas i nytt fönster från länken i footern
@@ -14,12 +15,7 @@ function PrivacyPage() {
 
       <header className="border-b border-gray-300 bg-gray-50">
         <div className="px-6 py-4 md:px-10">
-          <a
-            href="/"
-            className="font-serif text-[length:clamp(0.9375rem,4.6vw,1.25rem)] leading-7 font-semibold text-gray-800"
-          >
-            {contact.company}
-          </a>
+          <BrandLink href="/" />
         </div>
       </header>
 

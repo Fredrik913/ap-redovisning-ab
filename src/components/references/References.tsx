@@ -4,12 +4,7 @@ import Section from "../section/Section";
 function References() {
   return (
     // Sista sektionen före footern får 50 % extra luft nedtill
-    <Section
-      background="gray"
-      id="references"
-      heading="Referenser"
-      className="pb-[calc(var(--section-space)*1.5)]"
-    >
+    <Section id="references" heading="Referenser" className="pb-[calc(var(--section-space)*1.5)]">
       <div className="grid gap-4 md:grid-cols-2">
         {references.map((ref) => (
           <div

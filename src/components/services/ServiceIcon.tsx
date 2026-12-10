@@ -1,5 +1,5 @@
 // Ikoner till tjänstekorten (Heroicons, outline).
-// Färgen är en djupare variant av sandtonen #f5efe6, så att konturerna syns mot vita kort (minst 3:1 i kontrast)
+// Färgen (sand-dark i index.css) är en djupare variant av sandtonen, så att konturerna syns mot vita kort
 const paths = {
   book: "M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25",
   banknotes:
@@ -20,7 +20,7 @@ export type ServiceIconName = keyof typeof paths;
 
 function ServiceIcon({ name }: { name: ServiceIconName }) {
   return (
-    <span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center text-[#a88b62]">
+    <span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center text-sand-dark">
       <svg
         className="h-7 w-7"
         fill="none"

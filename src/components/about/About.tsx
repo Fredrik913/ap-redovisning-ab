@@ -4,12 +4,12 @@ import TextBlock from "./TextBlock";
 
 function About() {
   return (
-    <Section background="gray" id="aboutUs">
+    <Section id="aboutUs">
       {/* En smal, centrerad läskolumn i ett sandfärgat band: rubrik, bild + namn centrerat, sedan Om byrån och Om mig */}
-      <div className="mx-auto max-w-2xl space-y-8">
+      <div className="mx-auto max-w-2xl">
         {/* Sandfärgat band som går ut till sidans kanter, medan innehållet ligger kvar i kolumnen.
             Negativ marginal drar ut bakgrunden, lika stor padding håller innehållet på plats */}
-        <div className="mx-[calc(50%-50vw)] bg-[#f5efe6] px-[calc(50vw-50%+1.5rem)] py-14 md:px-[calc(50vw-50%+2.5rem)] md:py-24">
+        <div className="mx-[calc(50%-50vw)] bg-sand px-[calc(50vw-50%+1.5rem)] py-14 md:px-[calc(50vw-50%+2.5rem)] md:py-24">
           {/* Sektionsrubriken ligger inne i bandet, med samma avstånd ner till innehållet som i andra sektioner */}
           <SectionHeading>{about.heading}</SectionHeading>
 

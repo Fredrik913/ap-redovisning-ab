@@ -6,33 +6,17 @@ type SectionProps = {
   heading?: string;
   // Valfri ingress under rubriken
   intro?: ReactNode;
-  // Bakgrundsfärg. "gray" är samma ljusgrå (#fafafa) som tidigare låg på varannan sektion
-  background?: "white" | "gray" | "sand";
   // Extra klasser på <section>
   className?: string;
   children: ReactNode;
 };
 
-// Gemensam ram för alla sektioner: samma padding, maxbredd, och rubrikstil överallt
-const backgrounds = {
-  white: "bg-white",
-  gray: "bg-neutral-50",
-  // Samma varma ton som textdelen i heron
-  sand: "bg-[#f5efe6]",
-};
-
-function Section({
-  id,
-  heading,
-  intro,
-  background = "white",
-  className = "",
-  children,
-}: SectionProps) {
+// Gemensam ram för alla sektioner: samma ljusgrå bakgrund, padding, maxbredd och rubrikstil överallt
+function Section({ id, heading, intro, className = "", children }: SectionProps) {
   return (
     <section
       id={id}
-      className={`w-full scroll-mt-(--header-height) px-6 py-(--section-space) md:px-10 ${backgrounds[background]} ${className}`}
+      className={`w-full scroll-mt-(--header-height) bg-neutral-50 px-6 py-(--section-space) md:px-10 ${className}`}
     >
       <div className="mx-auto w-full max-w-5xl">
         {heading && <SectionHeading>{heading}</SectionHeading>}

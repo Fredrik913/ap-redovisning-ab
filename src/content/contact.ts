@@ -1,5 +1,4 @@
 export const contact = {
-  heading: "Kontakt",
   company: "AP Ekonomi & Redovisning AB",
   columns: {
     contact: "Kontakt",

@@ -10,7 +10,7 @@ function Footer() {
   return (
     <footer
       id="contact"
-      className="scroll-mt-(--header-height) bg-[#3a3128] px-6 pt-16 pb-8 text-fluid-base text-stone-300"
+      className="scroll-mt-(--header-height) bg-footer px-6 pt-16 pb-8 text-fluid-base text-stone-300"
     >
       <div className="mx-auto max-w-5xl">
         <h2 className="text-[length:clamp(1rem,6.2vw_-_0.2rem,1.5rem)] font-semibold text-white">

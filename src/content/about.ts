@@ -4,12 +4,6 @@ export type TextBlockContent = {
   paragraphs: string[];
 };
 
-export type ExperienceContent = {
-  label: string;
-  title: string;
-  text: string;
-};
-
 export const about: {
   heading: string;
   image: { webp: string; jpg: string; alt: string };

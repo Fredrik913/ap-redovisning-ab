@@ -1,6 +1,7 @@
 import { useEffect, useState, type MouseEvent } from "react";
 import { flushSync } from "react-dom";
 import { scrollToSection, scrollToTop } from "../../utils/scroll";
+import BrandLink from "./BrandLink";
 
 const menuLinks = [
   { href: "#ourServices", label: "Tjänster" },
@@ -31,11 +32,7 @@ function Header() {
   return (
     <header id="top" className="sticky top-0 z-50 border-b border-gray-300 bg-gray-50">
       <nav aria-label="Huvudmeny" className="flex items-center justify-between px-6 py-4 md:px-10">
-        <div className="font-serif text-[length:clamp(0.9375rem,4.6vw,1.25rem)] leading-7 font-semibold whitespace-nowrap text-gray-800">
-          <a href="#" onClick={(e) => go(e, "#")}>
-            AP Ekonomi & Redovisning AB
-          </a>
-        </div>
+        <BrandLink href="#" onClick={(e) => go(e, "#")} />
 
         {/* Desktop-meny */}
         <div className="hidden gap-8 text-lg leading-7 whitespace-nowrap lg:flex">

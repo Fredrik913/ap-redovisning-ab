@@ -6,34 +6,27 @@
   exclude: rootcolor;
 }
 
-/* Sidans accentfärg. Byt blue mot en annan färg här för att ändra hela sidan */
-@theme inline {
-  --color-brand-50: var(--color-blue-50);
-  --color-brand-100: var(--color-blue-100);
-  --color-brand-400: var(--color-blue-400);
-  --color-brand-500: var(--color-blue-500);
-  --color-brand-600: var(--color-blue-600);
-  --color-brand-700: var(--color-blue-700);
-  --color-brand-800: var(--color-blue-800);
-  --color-brand-900: var(--color-blue-900);
-  --color-brand-950: var(--color-blue-950);
-}
-
-/* Typsnitt: Lora till rubriker (h1, h2), Source Sans 3 till all övrig text */
+/* Sidans designvärden. Allt här blir Tailwind-klasser, t.ex. bg-sand, text-sand-dark, font-serif */
 @theme {
+  /* Färger */
+  --color-sand: #f5efe6; /* Varm bakgrund i heron och Bakgrund-bandet */
+  --color-sand-dark: #a88b62; /* Ikoner i tjänstekorten. Mörk nog för minst 3:1 mot vitt */
+  --color-footer: #3a3128; /* Footerns mörka beige-bruna bakgrund */
+
+  /* Typsnitt: Lora till rubriker (h1, h2), Source Sans 3 till all övrig text */
   --font-sans: "Source Sans 3 Variable", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Lora Variable", Georgia, ui-serif, serif;
-}
 
-/* Brödtextens storlek: 17px på mobil som växer till 18px på desktop.
-   Source Sans 3 har låga gemener och ser mindre ut än andra typsnitt i samma storlek */
-@theme {
+  /* Brödtextens storlek: 17px på mobil som växer till 18px på desktop.
+     Source Sans 3 har låga gemener och ser mindre ut än andra typsnitt i samma storlek */
   --text-base: clamp(1.0625rem, 0.9rem + 0.5vw, 1.125rem);
-}
 
-/* Radavstånd för hela sajten: 1.7 för brödtext, 1.25 för rubriker.
-   Tailwind ger annars varje textstorlek ett eget radavstånd */
-@theme {
+  /* Textstorlekar som krymper på smala skärmar. Max 16px resp. 14px */
+  --text-fluid-base: clamp(0.8125rem, 4.6vw - 0.2rem, 1rem);
+  --text-fluid-sm: clamp(0.75rem, 4vw - 0.175rem, 0.875rem);
+
+  /* Radavstånd för hela sajten: 1.7 för brödtext, 1.25 för rubriker.
+     Tailwind ger annars varje textstorlek ett eget radavstånd */
   --default-line-height: 1.7;
   --text-xs--line-height: 1.7;
   --text-sm--line-height: 1.7;
@@ -59,12 +52,6 @@ h6 {
   line-height: 1.25;
 }
 
-/* Textstorlekar som krymper på smala skärmar. Max 16px resp. 14px */
-@theme {
-  --text-fluid-base: clamp(0.8125rem, 4.6vw - 0.2rem, 1rem);
-  --text-fluid-sm: clamp(0.75rem, 4vw - 0.175rem, 0.875rem);
-}
-
 /* Tailwind v4 har currentColor som standardfärg på border, v3 (CDN) hade gray-200 */
 @layer base {
   *,
@@ -84,19 +71,16 @@ h6 {
     font-family: var(--font-serif);
   }
 
-  /* Fullbreddsband (100vw) får inte ge horisontell scroll när det finns en rullningslist */
-  body {
-    overflow-x: clip;
-  }
-
   /* Tailwinds grundstil sätter 1.5 på html. Brödtext utan text-*-klass ska också få 1.7 */
   html {
     line-height: 1.7;
   }
 
-  /* Text utan text-*-klass får samma storlek som text-base */
   body {
+    /* Text utan text-*-klass får samma storlek som text-base */
     font-size: var(--text-base);
+    /* Fullbreddsband (100vw) får inte ge horisontell scroll när det finns en rullningslist */
+    overflow-x: clip;
   }
 }
 

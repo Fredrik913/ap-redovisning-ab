@@ -25,7 +25,7 @@ function Services() {
   };
 
   return (
-    <Section background="gray" id="ourServices" heading="Tjänster" intro={servicesIntro}>
+    <Section id="ourServices" heading="Tjänster" intro={servicesIntro}>
       {/* Dolda kort göms med CSS, så att all text finns kvar i den förrenderade HTML:en */}
       <div id="services-list" className="grid gap-4 md:grid-cols-2">
         {services.map((service) => (

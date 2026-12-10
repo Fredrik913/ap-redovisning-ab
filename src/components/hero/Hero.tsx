@@ -26,7 +26,7 @@ function Hero() {
       </div>
 
       {/* Text: under bilden på mobil, höger halva på desktop */}
-      <div className="flex w-full flex-col justify-center bg-[#f5efe6] px-6 py-10 md:w-1/2 md:px-12 md:py-16 lg:px-16">
+      <div className="flex w-full flex-col justify-center bg-sand px-6 py-10 md:w-1/2 md:px-12 md:py-16 lg:px-16">
         <h1 className="text-3xl font-semibold text-balance text-gray-800 md:text-4xl lg:text-5xl">
           {hero.heading}
         </h1>
